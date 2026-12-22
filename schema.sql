@@ -1,16 +1,36 @@
 CREATE DATABASE IF NOT EXISTS smart_library;
 USE smart_library;
-CREATE TABLE IF NOT EXISTS books (
- book_id INT PRIMARY KEY, title VARCHAR(120) NOT NULL,
- author VARCHAR(100) NOT NULL, copies INT NOT NULL DEFAULT 0
+
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(60),
+    Copies INT
 );
-CREATE TABLE IF NOT EXISTS members (
- member_id INT PRIMARY KEY, member_name VARCHAR(100) NOT NULL
+
+CREATE TABLE Members (
+    MemberID INT PRIMARY KEY,
+    MemberName VARCHAR(60)
 );
-CREATE TABLE IF NOT EXISTS issues (
- issue_id INT AUTO_INCREMENT PRIMARY KEY,
- book_id INT NOT NULL, member_id INT NOT NULL,
- issue_date DATE NOT NULL, return_date DATE DEFAULT NULL,
- FOREIGN KEY (book_id) REFERENCES books(book_id),
- FOREIGN KEY (member_id) REFERENCES members(member_id)
+
+CREATE TABLE IssueRecords (
+    IssueID INT PRIMARY KEY,
+    BookID INT,
+    MemberID INT,
+    IssueDate DATE,
+    ReturnDate DATE
 );
+
+INSERT INTO Books VALUES
+(1, 'Mathematics', 'R D Sharma', 4),
+(2, 'Physics', 'H C Verma', 3),
+(3, 'Chemistry', 'Modern ABC', 5);
+
+INSERT INTO Members VALUES
+(101, 'Aarav'),
+(102, 'Diya');
+
+SELECT * FROM Books;
+SELECT Title, Author FROM Books;
+SELECT * FROM Books WHERE Copies > 2;
+SELECT * FROM Books ORDER BY Title;
